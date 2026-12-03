@@ -1,4 +1,5 @@
 {
+  "allow_solution_updates": true,
   "auto_merge": false,
   "branch": "main",
   "environment": {
