@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Negative values, zero, and a change of direction at the interval boundary are included. The absence of a turn inside either interval allows a turn at the join.",
+      "clause": "integer-legs",
+      "conclusion": "The equality is asserted for every ordered integer pair. There is no premise such as equal speed, motion in the same direction or nonzero displacement.",
+      "definitions": "The variables represent signed displacement along one oriented line, measured in the same fixed length unit. Positive and negative integers encode the two directions, and zero encodes no displacement.",
+      "dependencies": "Lean Int and the universal binder provide the domain. The piecewise affine realization justifies dropping trajectory parameters when stating the proposition about displacements, without assuming the equality.",
+      "hypotheses": "The source fixes a line and two successive intervals of equal positive duration, with motion continuous and no reversal inside an interval. With no speed or acceleration constraint these assumptions put no further restriction on the pair of signed displacements.",
+      "nonvacuity": "For any integers u and v and any fixed duration T > 0, join positions 0, u and u + v at times 0, T and 2T by affine segments. The path is continuous and each segment is monotone or constant. In particular (1, -1) is admissible.",
+      "quantifiers": "Choose the first displacement u from all integers, then the second displacement v from all integers independently of u. Both quantifiers are universal and enclose the same equality.",
+      "scope_and_credit": "Lean4Human supplies the two-leg integer exercise and uses standard one-dimensional kinematics. The universal claim covers this stated model, including pairs with opposite signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A stationary leg contributes zero. Two stationary legs give total distance zero. Equal nonzero magnitudes in opposite directions contribute twice either magnitude.",
+      "clause": "distance",
+      "conclusion": "The total distance is exactly u.natAbs + v.natAbs. Its position on the right of the Lean equality preserves the source equality by symmetry.",
+      "definitions": "On each monotone or constant leg, the traveled distance is the magnitude of its signed displacement. For an integer, Int.natAbs represents that magnitude as a natural number. Nat addition sums the two leg lengths.",
+      "dependencies": "The bridge is the path length of a monotone one-dimensional leg, followed by ordinary Int.natAbs and Nat addition from the pinned Lean environment. No triangle-equality hypothesis is used.",
+      "hypotheses": "The line, common unit and absence of intra-leg reversal are sufficient for each leg distance to equal its magnitude. The direction can change between the legs, and the durations need only support two legitimate legs.",
+      "nonvacuity": "The admissible pair (1, -1) is realized by opposite monotone unit legs, each of length one. The proposed distance term therefore evaluates to two in the source witness.",
+      "quantifiers": "For each ordered pair already bound by the two universal quantifiers, use the two separate leg magnitudes. This term introduces no further variables.",
+      "scope_and_credit": "This term formalizes the standard sum of traveled leg lengths used in the Lean4Human exercise, including a reversal at the shared endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The net magnitude vanishes for v = -u, including the all-zero pair. With one zero leg, it equals the other leg magnitude. With equal signs, the magnitudes add.",
+      "clause": "displacement",
+      "conclusion": "The net-displacement magnitude is exactly (u + v).natAbs. Opposite signed contributions can cancel before the magnitude is taken.",
+      "definitions": "Consecutive signed displacements telescope from initial to final position on the common oriented line. Lean Int addition computes u + v and Int.natAbs returns its magnitude in Nat.",
+      "dependencies": "The term uses the composition of consecutive signed position differences, Int addition and Int.natAbs in the pinned profile. No independent result about all trajectories is imported.",
+      "hypotheses": "This computation requires consecutive legs and the same oriented line and unit. It imposes no restriction on the signs and does not use a speed assumption.",
+      "nonvacuity": "The source gives the admissible positions 0, 1, 0 with equal-duration legs. Their two signed changes sum to zero and their traveled distance is positive.",
+      "quantifiers": "Evaluate the net magnitude using the same universally bound u and v that supply the two distance terms. Take their sum before its magnitude.",
+      "scope_and_credit": "The term matches the net displacement definition in the frozen exercise and retains the directional cancellation used by the credited known counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality holds for the zero pair, either stationary leg and pairs with the same weak sign. It fails for nonzero opposite signs because the smaller magnitude cancels from the difference.",
+      "clause": "equality",
+      "conclusion": "The target is the full universal equality P. The counterexample from the source tests P by specializing at u = 1 and v = -1, where the Lean equality becomes zero equals two.",
+      "definitions": "Lean compares two Nat values for equality. The source orders the total distance first and the net magnitude second. Equality symmetry makes the exact reversed Lean order equivalent.",
+      "dependencies": "The target uses ordinary equality, Int addition, Int.natAbs and Nat addition under the registered profile. Its body defines a closed Prop and introduces no theorem or axiom.",
+      "hypotheses": "The modeling assumptions justify the two arithmetic expressions and admit every integer pair. There is no added same-direction premise, exception for a direction change, or guard at zero.",
+      "nonvacuity": "The domain includes (0, 0), which satisfies the equality, and (1, -1), which falsifies it. Both are realized by continuous monotone legs over equal intervals.",
+      "quantifiers": "Both displacement variables are universally quantified outside the equality. The claim says the equality holds at every pair, so one admissible pair with unequal magnitudes refutes it.",
+      "scope_and_credit": "The frozen source asserts P as the object of the exercise and expressly credits a known disproof to the example. A checked negation reproduces that prior result and claims no new mathematics.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15d62b1e4d640c85ad558fa01e57d4f18fa2ec6c63fa887de2d697a82f52c7f8",
+  "repository": "lean4human/L4H-20261203-143535-847E-TwoLegDistanceAlwaysEqualsNetDisplacementMagnitude",
+  "reviewer_operation": "codex-root-physics-audit-5d48c7a9-1b57-4af8-a6ae-7d9e5f6d4bce",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete frozen README and Lean file at fb3280e0b290c4398bc0699179d420f902568171. The source assumes a common oriented line, integer units and equal consecutive time intervals with no reversal within either interval. For every ordered pair of integers u,v, the piecewise linear path through positions 0,u,u+v over unit intervals realizes these displacements, including zero and reversal at the joint. These assumptions justify the two magnitudes and impose no further restriction on the variables. The four clause anchors cover the universal quantification, distance, net displacement and equality. Equality symmetry accounts for the reversed order of the two sides in Lean. The original supplies the counterexample (1,-1), where the two sides are 0 and 2. The exact new target imports Mathlib, and its SHA-256 matches the separately checked corrected source. The English question and surrounding template directions add no hypotheses.",
+  "source_digest": "ccff0848a15c77223415738bc1e6d51cd87c702a693cc2a24503159cc3bc24da",
+  "target_id": "distance-displacement"
+}

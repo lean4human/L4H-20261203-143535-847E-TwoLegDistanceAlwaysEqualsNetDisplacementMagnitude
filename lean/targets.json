@@ -8,5 +8,57 @@
   "harness_revision": "55048672a6a06975ea8b588e2d4e93f374581cda",
   "repository": "lean4human/L4H-20261203-143535-847E-TwoLegDistanceAlwaysEqualsNetDisplacementMagnitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "distance-displacement": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "A point particle moves continuously along one line over two consecutive equal-duration intervals without turning within either interval. Its signed displacements u and v are integers in a common unit. For every u and v, does the total distance |u| + |v| equal the magnitude |u + v| of net displacement?",
+          "title": "Public physics pilot: Does total distance over two straight-line legs always equal the magnitude of net displacement?",
+          "value": "The two-leg model tests when directional cancellation makes the magnitude of net displacement smaller than the total distance.\n\nAn exact Lean disproof gives a checked example of directional cancellation using the two signed displacements.\n\nThe standard definitions come from one-dimensional kinematics. The Lean4Human interdisciplinary public pilot supplies this integer two-leg model and its Lean statement."
+        },
+        "zh": {
+          "statement": "质点沿同一直线连续运动两个等时段，每一时段内不折返。有向位移 u 和 v 按同一长度单位均为整数。命题 P 断言：对所有 u、v，全程路程 |u|+|v| 总等于净位移的大小 |u+v|。",
+          "title": "【公开试点·物理学】两段直线运动的路程总等于净位移大小吗？",
+          "value": "这个二段模型用于说明运动方向相反时，位移的抵消如何使净位移的大小小于总路程。\n\n对原命题的 Lean 否证给出经核验的两段有向位移反例，展示净位移如何抵消。\n\n路程与位移采用普通一维运动学定义。整数二段模型及 Lean 表述由 Lean4Human 跨学科公开试点编写。"
+        }
+      },
+      "review": {
+        "boundary_cases": "If one displacement is zero, equality holds. For u=1, v=-1, the net displacement has magnitude zero and the travelled distance is two.",
+        "correspondence": {
+          "conclusion": "For every pair of integer displacements the magnitude of their sum equals the sum of their magnitudes.",
+          "correspondence": "The Chinese source states distance equals displacement magnitude. The Lean target writes the symmetric equality with displacement magnitude first.",
+          "definitions": "Integer addition gives the signed net displacement. Int.natAbs gives a nonnegative magnitude in Nat. Adding the two leg magnitudes gives the path length.",
+          "hypotheses": "The one-dimensional line, common units and absence of a turn within each individual interval are the modelling assumptions behind the distance formula.",
+          "reviewer": "codex-root-physics-audit-5d48c7a9-1b57-4af8-a6ae-7d9e5f6d4bce",
+          "scope": "This universal equality is the proposition submitted to the kernel. A checked proof of its negation tests the known counterexample in the source.",
+          "source_statement": "质点沿同一直线连续运动两个等时段，每一时段内不折返。有向位移 u 和 v 按同一长度单位均为整数。命题 P 断言：对所有 u、v，全程路程 |u|+|v| 总等于净位移的大小 |u+v|。"
+        },
+        "dependencies": "With the registered Lean 4.35.0 and Mathlib revision, the frozen file imports Mathlib. Int addition, Int.natAbs, Nat addition and equality express the displacement and distance according to the stated assumptions.",
+        "domains": "u and v range independently over all signed integer displacements along the chosen orientation of a line, expressed in one unit of length.",
+        "evidence": {
+          "audit_sha256": "7a05bcd2e32732027eca409a271d1dee7d2f55d7c6bbc149c511428c548467ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15d62b1e4d640c85ad558fa01e57d4f18fa2ec6c63fa887de2d697a82f52c7f8"
+        },
+        "nonvacuity": "Both integer quantifiers have inhabited domains and no additional premise. Two consecutive monotone legs can realize the signed pair (1,-1). Equal segment duration imposes no restriction on the pair without a speed constraint.",
+        "preparer": "codex-upstream-firstproof-a0d81236-a17d-471e-8fad-d54ac77f5b3c",
+        "reviewer": "codex-root-physics-audit-5d48c7a9-1b57-4af8-a6ae-7d9e5f6d4bce",
+        "source_sha256": "ccff0848a15c77223415738bc1e6d51cd87c702a693cc2a24503159cc3bc24da",
+        "target_digest": "8404e5856d55c698890fb858ea88856f6d394b4692f2add00505e4be241d09ec"
+      },
+      "source": {
+        "authors": [
+          "Lean4Human"
+        ],
+        "locator": "Original statement, Source or original work, Definitions and assumptions.",
+        "path": "README.md",
+        "prior_credit": "Lean4Human 为公开试点编写的一维运动学例题，采用通常的路程和位移定义。已知反例是先沿正方向走 1 个单位，再沿负方向走 1 个单位，全程路程为 2，净位移为 0。这里用 Lean 形式化这一已知否证。",
+        "revision": "fb3280e0b290c4398bc0699179d420f902568171",
+        "sha256": "ccff0848a15c77223415738bc1e6d51cd87c702a693cc2a24503159cc3bc24da"
+      },
+      "state": "ready",
+      "target_digest": "8404e5856d55c698890fb858ea88856f6d394b4692f2add00505e4be241d09ec"
+    }
+  }
 }
