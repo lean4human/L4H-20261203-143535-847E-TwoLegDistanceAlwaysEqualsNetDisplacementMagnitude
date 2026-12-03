@@ -240,6 +240,9 @@
     {"path": "lean/environment/lake-manifest.json", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "lean/environment/lakefile.toml", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "lean/environment/lean-toolchain", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "lean/preparation/distance-displacement/audit.json", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean/preparation/distance-displacement/proposal.json", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean/targets/distance-displacement/Target.lean", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "lean/preparation/portal-publication/README.md", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "lean/preparation/portal-publication/Target.lean", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "lean/targets.json", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
@@ -612,6 +615,10 @@
       "test": "filemap-inventory",
       "cost": "unmeasured"
     }
+  ],
+  "reserved_files": [
+    {"selector": {"path": "lean/proofs/distance-displacement/Solution.lean"}, "owner": "verification", "surface": "product", "cost": "unmeasured", "verification": {"role": "data", "roots": []}, "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}]},
+    {"selector": {"directory": "lean/proofs/distance-displacement/Modules", "suffix": ".lean"}, "owner": "verification", "surface": "product", "cost": "unmeasured", "verification": {"role": "data", "roots": []}, "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}]}
   ],
   "require_new_file_classification": true
 }
