@@ -73,6 +73,8 @@ Wait for the applicable CI checks and reviews. Use squash merge for ordinary cha
 
 ### Repository settings
 
+A normal proof pull request runs the Linux Harness setup check. Changes to installation inputs also run the macOS installation.
+
 Each repository configures its own branch protection and variables. Protect `main`, require PRs for administrators as well, keep the bypass list empty, and disable force-pushes and branch deletion. Once installed, require **Check**, **PR conventions** and **Harness setup**. Enable **Allow auto-merge** for eligible Dependabot PRs. The PR conventions check reads the title and branch name. To grandfather existing PR names, set `PR_CONVENTIONS_SINCE` once to the UTC cutoff. New repositories can leave it unset.
 
 For Lean4Human topics, the proof merge rule takes effect after the proposition is admitted. [Merge rules for proof PRs](#merge-rules-for-proof-prs)
@@ -90,6 +92,8 @@ For Lean4Human topics, the proof merge rule takes effect after the proposition i
 工作区最初安装时采用 [书库 v1.31.0](https://github.com/the-omega-institute/trureturing-books-template/tree/6dcdb62dce8a87f7a05541cca9382d79bdf45e16) 与 [Mathesis 0.8.6](https://github.com/mathesis-papers/paper-template/tree/9454665cd7b6332e2b0d43c4b161be4b7fb7c180)。
 
 ### 命题 PR 的合并规则
+
+普通证明 PR 会运行 Linux 的 Harness setup 检查。修改安装输入时，macOS 也会执行安装。
 
 Lean4Human 门户直接使用本模板的 `main` 生成新题仓，并核对新仓的初始文件树。手动使用 GitHub 的「Use this template」时，先将空的 `lean/targets.json` 和两份 `.chrono-harness/template-answers.yml`（分别位于根目录和 `lean/engineering/`）绑定到新仓，再用新仓名运行[安装命令](README.md#初始化与本地检查)。
 
